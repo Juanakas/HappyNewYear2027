@@ -1,46 +1,73 @@
-/* Make the page background visible across the full preview viewport. */
+/* Global reset & vertical scrolling */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
-#root {
-  min-height: 100vh;
-  background-color: #f6f8fb;
-  background-image: url('./assets/web_background.jpeg');
-  background-position: center 240px;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
-
-body {
-  background-color: #f6f8fb;
-  background-image: url('./assets/web_background.jpeg');
-  background-position: center 240px;
-  background-size: 100% auto;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
-}
-
-/* Removes default browser white margin around the edges */
 body {
   margin: 0;
   padding: 0;
-  min-height: 100vh;
-}
-
-
-.matrix-bg {
   width: 100%;
-  height: 100%;
-  object-fit: cover;   /* Fills the full width without stretching the image */
-  opacity: 0.85;       /* Adds a subtle transparency to the image */
-  display: block;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #f6f8fb;
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f6f8fb;
+}
+
+header {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Main holds the non-stretched background image down to its bottom edge */
+main {
+position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 920px;
+  background-color: #f6f8fb;
+  background-image: url('./assets/web_background.jpeg');
+  background-position: center bottom;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+
+footer {
+  position: relative;
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* Header */
 .header-container {
   position: relative;
   width: 100%;
-  min-height: 200px;
-  height: clamp(180px, 28vw, 240px);
+  min-height: 190px;
+  height: clamp(180px, 26vw, 240px);
   overflow: hidden;
+}
+
+.header-container img,
+.header-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
 }
 
 .header-text {
@@ -50,16 +77,16 @@ body {
   transform: translate(-50%, -50%);
   width: 92%;
   max-width: 1200px;
-  text-align: center;
   padding: 0 1rem;
-  box-sizing: border-box;
+  text-align: center;
+  z-index: 2;
 }
 
 .header-title {
   font-family: 'Orbitron', 'Arial Black', 'Trebuchet MS', monospace;
   font-size: clamp(1rem, 2.5vw, 2rem);
   line-height: 1.2;
-  margin: 0 0 10px 0;
+  margin: 0 0 0.65rem;
   font-weight: 900;
   color: #d91f3d;
   letter-spacing: 0.08em;
@@ -82,131 +109,132 @@ body {
     2px 2px 2px rgba(0, 0, 0, 1),
     -2px -2px 2px rgba(0, 0, 0, 1);
 }
+
+/* Email verification card */
 .email-section {
+flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
-  padding: 2.75rem 1rem 4.5rem;
-  box-sizing: border-box;
+  /* Extra bottom padding clears the lower icons above the yellow footer border */
+  padding: 3.5rem 1.25rem 8.5rem;
 }
 
 .email-form {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.75rem 1.85rem;
+  background: linear-gradient(160deg, rgba(16, 40, 32, 0.96), rgba(11, 20, 18, 0.98));
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  border-top: 4px solid #d91f3d;
+  border-radius: 20px;
+  box-shadow:
+    0 24px 50px rgba(15, 23, 42, 0.24),
+    0 2px 0 rgba(255, 255, 255, 0.08) inset;
+  backdrop-filter: blur(10px);
+}
+
+.email-form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.email-form-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c0b10;
+  background: #fde047;
+  border-radius: 999px;
+}
+
+.email-form-copy {
+  margin: 0;
+  max-width: 48ch;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.email-form-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   width: 100%;
-  max-width: 572px;
-  margin: 0 auto;
-  padding: 1.25rem 1.35rem;
-  background: linear-gradient(145deg, rgba(15, 42, 31, 0.96), rgba(10, 24, 20, 0.98));
-  color: #f8fafc;
-  border-radius: 14px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  box-shadow:
-    0 0 0 2px rgba(217, 31, 61, 0.85),
-    0 14px 34px rgba(10, 24, 20, 0.35),
-    0 0 24px rgba(245, 196, 81, 0.22);
-  box-sizing: border-box;
-}
-
-/* Festive string-light dots along the top edge */
-.email-form::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 18px;
-  right: 18px;
-  height: 10px;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, #ff3b5c 4px, transparent 5px),
-    radial-gradient(circle, #ffd166 4px, transparent 5px),
-    radial-gradient(circle, #38ef7d 4px, transparent 5px),
-    radial-gradient(circle, #ffffff 3.5px, transparent 4.5px);
-  background-size: 48px 10px;
-  background-repeat: repeat-x;
-  filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.75));
-  animation: festive-twinkle 2.4s ease-in-out infinite alternate;
-}
-
-.email-form .sr-only {
-  color: #e2e8f0;
 }
 
 .email-input {
-flex: 1 1 286px;
+  flex: 1 1 300px;
   min-width: 0;
-  padding: 0.85rem 1.1rem;
-  font-size: 1.1rem;
+  padding: 0.92rem 1.15rem;
   font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 1.08rem;
   color: #0f172a;
   background-color: #ffffff;
-  border: 2px solid #eab308;
-  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
   outline: none;
-  box-sizing: border-box;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.email-input::placeholder {
+  color: #64748b;
 }
 
 .email-input:focus {
-  border-color: #ff3b5c;
-  box-shadow: 0 0 0 4px rgba(255, 59, 92, 0.28);
+  border-color: #fde047;
+  box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.28);
 }
 
 .email-submit-btn {
-  padding: 0.85rem 1.7rem;
-  font-size: 1.1rem;
+  padding: 0.92rem 1.85rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.08rem;
   font-weight: 700;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  color: #fffdf7;
+  letter-spacing: 0.02em;
+  color: #ffffff;
   background: linear-gradient(135deg, #d91f3d, #9f1239);
-  border: 1px solid rgba(253, 224, 71, 0.65);
-  border-radius: 9px;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(217, 31, 61, 0.45);
-  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 10px 22px rgba(159, 18, 57, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .email-submit-btn:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(159, 18, 57, 0.42);
 }
 
-.greeting-gif {
-  display: block;
-  width: 100%;
-  max-width: 616px;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 14px;
-  border: 3px solid rgba(245, 196, 81, 0.85);
-  box-shadow:
-    0 0 0 3px rgba(217, 31, 61, 0.65),
-    0 16px 38px rgba(10, 24, 20, 0.35);
+.email-submit-btn:active {
+  transform: translateY(0);
 }
 
-@keyframes festive-twinkle {
-  0% {
-    opacity: 0.72;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
+/* Reward GIF & error state */
 .greeting-container {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   max-width: 748px;
-  margin: 2.2rem auto 0;
+  margin: 2.35rem auto 0;
 }
 
 .greeting-gif {
@@ -215,21 +243,151 @@ flex: 1 1 286px;
   max-width: 616px;
   height: auto;
   margin: 0 auto;
-  border-radius: 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  border-radius: 18px;
+  border: 2px solid rgba(253, 224, 71, 0.75);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
 }
 
 .email-error-message {
   width: 100%;
-  max-width: 572px;
+  max-width: 600px;
   margin: 1.65rem auto 0;
-  padding: 1rem 1.4rem;
+  padding: 1.05rem 1.4rem;
   text-align: center;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: clamp(1.1rem, 2.2vw, 1.485rem);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
   color: #991b1b;
-  background-color: rgba(254, 242, 242, 0.95);
+  background-color: rgba(254, 242, 242, 0.96);
   border: 1px solid #fecaca;
-  border-radius: 8px;
-  box-sizing: border-box;
+  border-left: 4px solid #d91f3d;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  background-color: #b81d24;
+  border-top: 3px solid #fde047;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.footer-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  color: #fffdf7;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 680px;
+}
+
+.footer-badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c0b10;
+  background-color: #fde047;
+  border-radius: 999px;
+}
+
+.footer-name {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.footer-pitch {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  line-height: 1.55;
+  color: #ffe4e6;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.footer-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.95rem 1.15rem;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #8f141a;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-link-card:hover {
+  background-color: #740f14;
+  border-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.footer-link-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fecdd3;
+}
+
+.footer-link-value {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #fde047;
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.85rem;
+  color: #ffe4e6;
+}
+
+.footer-stack {
+  color: #fde047;
+}
+
+@media (max-width: 768px) {
+  main {
+    background-size: cover;
+    min-height: 760px;
+  }
 }

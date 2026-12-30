@@ -20,24 +20,33 @@ const EmailInput = () => {
   return (
     <section className="email-section">
       <form className="email-form" onSubmit={handleSubmit}>
-        <label htmlFor="lmsgi-email" className="sr-only">
-          Email address
-        </label>
-        <input
-          id="lmsgi-email"
-          type="email"
-          className="email-input"
-          placeholder="Enter your LMSGI email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (status !== null) setStatus(null);
-          }}
-          required
-        />
-        <button type="submit" className="email-submit-btn">
-          Check
-        </button>
+        <div className="email-form-header">
+          <span className="email-form-tag">LMSGI Access · 2027</span>
+          <p className="email-form-copy">
+            Enter your Florida email to receive a Greeting if you are a LMSGI student/tutor
+          </p>
+        </div>
+
+        <div className="email-form-row">
+          <label htmlFor="lmsgi-email" className="sr-only">
+            Email address
+          </label>
+          <input
+            id="lmsgi-email"
+            type="email"
+            className="email-input"
+            placeholder="name@alumnatflorida.es"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status !== null) setStatus(null);
+            }}
+            required
+          />
+          <button type="submit" className="email-submit-btn">
+            Verify
+          </button>
+        </div>
       </form>
 
       {status === 'allowed' && (
