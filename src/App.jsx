@@ -1,11 +1,7 @@
-//import { useState } from 'react'
-// import heroImg from './assets/hero.png'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-// import './App.css'
 import EmailInput from './components/emailInput.jsx'
 import Header from './components/header.jsx'
 import Footer from './components/Footer.jsx'
+import webBg from './assets/web_background.jpeg'
 
 function App() {
 
@@ -14,7 +10,7 @@ function App() {
     <header>
       <Header/>
     </header>
-    <main>
+    <main style={{'--web-bg':`url(${webBg})`}}>
       <EmailInput/>
     </main>
     <footer>

@@ -31,15 +31,16 @@ header {
 
 /* Main holds the non-stretched background image down to its bottom edge */
 main {
-position: relative;
+  position: relative;
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 920px;
+  /* Matches the background image proportions so the footer never cuts off the bottom row */
+  aspect-ratio: 16 / 9;
   background-color: #f6f8fb;
-  background-image: url('./assets/web_background.jpeg');
-  background-position: center bottom;
+  background-image: var(--web-bg, url('./assets/web_background.jpeg'));
+  background-position: center top;
   background-size: 100% auto;
   background-repeat: no-repeat;
 }
@@ -118,8 +119,7 @@ flex: 1 0 auto;
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  /* Extra bottom padding clears the lower icons above the yellow footer border */
-  padding: 3.5rem 1.25rem 8.5rem;
+  padding: 3.5rem 1.25rem 3rem;
 }
 
 .email-form {
@@ -282,6 +282,8 @@ flex: 1 0 auto;
   position: relative;
   width: 100%;
   min-height: 240px;
+  margin-top: auto;
+  flex-shrink: 0;
   background-color: #b81d24;
   border-top: 3px solid #fde047;
   box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22);
