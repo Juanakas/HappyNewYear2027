@@ -1,0 +1,56 @@
+/* Removes default browser white margin around the edges */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.header-container {
+  position: relative;
+  width: 100%;
+  height: 240px;       /* Adjust this to make the banner thinner or taller */
+  overflow: hidden;    /* Crops anything that sticks out */
+}
+
+.matrix-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Fills the full width without stretching the image */
+  opacity: 0.85;       /* Adds a subtle transparency to the image */
+  display: block;
+}
+
+.header-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centers perfectly both vertically & horizontally */
+  width: 90%;
+  text-align: center;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.header-title {
+  font-family: 'Orbitron', 'Arial Black', 'Trebuchet MS', monospace;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 0 10px 0;
+  font-weight: 900;
+  color: #d91f3d;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 0 8px rgba(0, 0, 0, 0.95),
+    2px 2px 2px rgba(0, 0, 0, 1),
+    -2px -2px 2px rgba(0, 0, 0, 1);
+}
+
+.header-subtitle {
+  font-size: 2rem;
+  margin: 0;
+  color: #d9ffe0; /* Very subtle light green tint that contrasts well on black */
+  text-shadow:
+    0 0 8px rgba(0, 0, 0, 0.95),
+    2px 2px 2px rgba(0, 0, 0, 1),
+    -2px -2px 2px rgba(0, 0, 0, 1);
+}
