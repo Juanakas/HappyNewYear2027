@@ -82,3 +82,154 @@ body {
     2px 2px 2px rgba(0, 0, 0, 1),
     -2px -2px 2px rgba(0, 0, 0, 1);
 }
+.email-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2.75rem 1rem 4.5rem;
+  box-sizing: border-box;
+}
+
+.email-form {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 572px;
+  margin: 0 auto;
+  padding: 1.25rem 1.35rem;
+  background: linear-gradient(145deg, rgba(15, 42, 31, 0.96), rgba(10, 24, 20, 0.98));
+  color: #f8fafc;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    0 0 0 2px rgba(217, 31, 61, 0.85),
+    0 14px 34px rgba(10, 24, 20, 0.35),
+    0 0 24px rgba(245, 196, 81, 0.22);
+  box-sizing: border-box;
+}
+
+/* Festive string-light dots along the top edge */
+.email-form::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 18px;
+  right: 18px;
+  height: 10px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ff3b5c 4px, transparent 5px),
+    radial-gradient(circle, #ffd166 4px, transparent 5px),
+    radial-gradient(circle, #38ef7d 4px, transparent 5px),
+    radial-gradient(circle, #ffffff 3.5px, transparent 4.5px);
+  background-size: 48px 10px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.75));
+  animation: festive-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.email-form .sr-only {
+  color: #e2e8f0;
+}
+
+.email-input {
+flex: 1 1 286px;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  font-size: 1.1rem;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 2px solid #eab308;
+  border-radius: 9px;
+  outline: none;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.email-input:focus {
+  border-color: #ff3b5c;
+  box-shadow: 0 0 0 4px rgba(255, 59, 92, 0.28);
+}
+
+.email-submit-btn {
+  padding: 0.85rem 1.7rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  color: #fffdf7;
+  background: linear-gradient(135deg, #d91f3d, #9f1239);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(217, 31, 61, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.email-submit-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.greeting-gif {
+  display: block;
+  width: 100%;
+  max-width: 616px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 3px solid rgba(245, 196, 81, 0.85);
+  box-shadow:
+    0 0 0 3px rgba(217, 31, 61, 0.65),
+    0 16px 38px rgba(10, 24, 20, 0.35);
+}
+
+@keyframes festive-twinkle {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.greeting-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 748px;
+  margin: 2.2rem auto 0;
+}
+
+.greeting-gif {
+  display: block;
+  width: 100%;
+  max-width: 616px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.email-error-message {
+  width: 100%;
+  max-width: 572px;
+  margin: 1.65rem auto 0;
+  padding: 1rem 1.4rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: clamp(1.1rem, 2.2vw, 1.485rem);
+  color: #991b1b;
+  background-color: rgba(254, 242, 242, 0.95);
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  box-sizing: border-box;
+}

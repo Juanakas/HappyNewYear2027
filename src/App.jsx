@@ -3,7 +3,9 @@
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
 // import './App.css'
+import EmailInput from './components/emailInput.jsx'
 import Header from './components/header.jsx'
+import Footer from './components/footer.jsx'
 
 function App() {
 
@@ -12,6 +14,12 @@ function App() {
     <header>
       <Header/>
     </header>
+    <main>
+      <EmailInput/>
+    </main>
+    <footer>
+      <Footer/>
+    </footer>
     </>
   )
 }
